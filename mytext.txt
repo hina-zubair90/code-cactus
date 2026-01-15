@@ -1,0 +1,110 @@
+</style>
+<body>
+
+<form action="#">
+
+<main class="container">
+    <form id="registerForm" novalidate></form>
+      <h1>Create your account</h1>
+
+      
+      <div class="field">
+    
+  <input type="text" id="username" class="min" placeholder="username" required>
+</div>
+  <div class="field">
+  <input type="email" id="myemail" class="min" placeholder="Email" required>
+  <div id="emailmessage"></div>
+  
+</div>
+<div class="field">
+  <input type="password" id="mypass" class="min" placeholder="Password" required>
+  <div id="passmessage"></div>
+</div>
+
+<div class="field">
+  <button type="button" onclick="showpass()">
+    <span><i class="fa fa-eye" id="icon" class="min" aria-hidden="true"></i></span>
+  </button>
+</div>
+  
+  <button type="button" class="min" onclick="register()">Register</button>
+</form>
+
+<script>
+function register(){
+  var emailField = document.getElementById("myemail");
+  var username1 = document.getElementById("username");
+
+  var passField = document.getElementById("mypass");
+  var username = username1.value.trim();
+
+  var email = emailField.value.trim();
+  var password = passField.value.trim();
+
+  var emailmessage = document.getElementById("emailmessage");
+  var passmessage = document.getElementById("passmessage");
+  var mainmessage = document.getElementById("mainmessage");
+  emailmessage.textContent = "";
+  passmessage.textContent = "";
+  mainmessage.textContent = "";
+
+   if(email=="" && password==""){
+      emailmessage.textContent="fill your email"
+      passmessage.textContent="fill your password"
+
+    }
+    else if(email=="" || password==""){
+        if(email==""){
+      emailmessage.textContent="fill your email"
+        }
+        else{
+              passmessage.textContent="fill your password"
+  
+        }
+    }
+
+ else if(email && password){
+        if(password.length<8){
+              passmessage.textContent="password must have 8 values"
+        }
+        else if(password.length>=8){       
+        let capital = /[A-Z]/.test(password);
+  let special = /[@!#$%^]/.test(password);
+  if(!capital || !special){
+    passmessage.textContent = "Password must contain 1 capital letter and 1 special character";
+    return
+  }
+  
+  const users = JSON.parse(localStorage.getItem("aptech")) || [];
+  const exist = users.some(user => user.email === email);
+  if(exist){
+    mainmessage.textContent = "Email already exists";
+    return;
+  }
+  users.push({username, email, password });
+  localStorage.setItem("aptech", JSON.stringify(users));
+  mainmessage.textContent = "Registered successfully!";
+  window.location.href="login .html"
+        }  
+    }   
+
+}
+
+function showpass(){
+  var passfield = document.getElementById("mypass");
+  var icon = document.getElementById("icon");
+  if(passfield.type === "password"){
+    passfield.type = "text";
+    icon.classList.remove("fa-eye");
+    icon.classList.add("fa-eye-slash");
+  } else {
+    passfield.type = "password";
+    icon.classList.remove("fa-eye-slash");
+    icon.classList.add("fa-eye");
+  }
+}
+</script>
+
+</body>
+</html>

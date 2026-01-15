@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <script>
+        function passwordchange(){
+            var password = document.getElementById("mypass");
+            var icon = document.getElementById("myicon")
+            if(password.type==="password"){
+                password.type="text";
+                icon.classList.add("fa-eye-slash")
+                icon.classList.remove("fa-eye")
+
+            }
+            else{
+                password.type="password";
+                icon.classList.add("fa-eye")
+                icon.classList.remove("fa-eye-slash") 
+            }
+
+        }
+        function register(){
+                var emailfield = document.getElementById("myemail");
+                var passwordfield = document.getElementById("mypass");
+            email = emailfield.value;
+            password = passwordfield.value;
+
+
+                if(email=="" && password==""){
+                    alert("fill your fields")
+                }
+                else if(email=="" || password==""){
+                        if(email==""){
+                            alert("email is empty")
+                        }
+                        else{
+                            alert("pass is empty")
+                        }
+                }
+                   else if(email && password){
+                        if(password.length<8){
+                            alert("atleast 8 characters")
+                        }
+                        else{
+                            alert("registered")
+                    emailfield.value=""
+                    passwordfield.value=""
+                        }
+                    }
+
+                else{
+                  alert("error")
+                }
+        }
+
+    </script>
+
+    <input type="email" id="myemail" placeholder="Enter your email">
+    <br>
+    <input type="password" id="mypass" placeholder="Enter your password">
+    <button onclick="passwordchange()"><i class="fa fa-eye" id="myicon"></i></button>
+    <br>
+    
+    <button onclick="register()">Register</button>
+</body>
+</html>
+   

@@ -1,0 +1,143 @@
+*, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; margin-top: 125px; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: #f6f7f9; color: #111; }
+
+    
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e6e8eb;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .card:focus-within,
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+    }
+
+    .card-img {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      
+    }
+
+    .card-body {
+      padding: 17px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: #555;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .card-footer {
+      margin-top: 8px;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed #e2e4e8;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0b6bcb;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #111;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .btn:hover { background: #222; }
+    .btn:active { transform: translateY(1px); }
+
+    /* Accessible focus */
+    .btn:focus {
+      outline: 3px solid #99c2ff;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+
+    <section class="grid" aria-label="Menu items">
+      <!-- Card 1 -->
+      <article class="card">
+        <img class="card-img" src="images/margreta pizza.jpg" alt="Margherita pizza with basil leaves" />
+        <div class="card-body">
+          <h2 class="card-title">Margherita Pizza</h2>
+          <p class="card-desc">Classic tomato, mozzarella, fresh basil. Light, crisp crust baked to perfection.</p>
+          <div class="card-footer">
+            <span class="price">PKR 850</span>
+            <button class="btn" type="button">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <img class="card-img" src="images/Creamy Chicken Burger.jpg" alt="Grilled chicken burger with lettuce and tomato" />
+        <div class="card-body">
+          <h2 class="card-title">Grilled Chicken Burger</h2>
+          <p class="card-desc">Juicy grilled chicken, crunchy lettuce, tomato, and house sauce on a toasted bun.</p>
+          <div class="card-footer">
+            <span class="price">PKR 690</span>
+            <button class="btn" type="button">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <img class="card-img" src="images/chocol.jpg" alt="Chocolate milkshake topped with whipped cream" />
+        <div class="card-body">
+          <h2 class="card-title">Chocolate Shake</h2>
+          <p class="card-desc">Rich cocoa blend, creamy texture, finished with whipped cream. Perfect sweet treat.</p>
+          <div class="card-footer">
+            <span class="price">PKR 450</span>
+            <button class="btn" type="button">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
